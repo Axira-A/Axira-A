@@ -30,8 +30,15 @@ def main() -> int:
     if config.get("username") != "Axira-A":
         fail("profile-config.json username must remain Axira-A")
     projects = config.get("projects")
-    if not isinstance(projects, list) or len(projects) != 4:
-        fail("profile-config.json must contain exactly four portfolio projects")
+    if not isinstance(projects, list) or not 1 <= len(projects) <= 6:
+        fail("profile-config.json must contain 1–6 featured projects")
+    expected = config.get("featured_repositories", [])
+    if [p["href"].rsplit("/", 1)[-1] for p in projects] != expected:
+        fail("Project links and featured_repositories must agree in order")
+    for project in projects:
+        for key in ("href", "download"):
+            if not project.get(key) or project[key] not in text:
+                fail(f"Missing {key} for {project['title']}")
     tools = config.get("tools")
     if not isinstance(tools, list) or len(tools) < 8:
         fail("profile-config.json should contain at least eight tools")
@@ -48,7 +55,7 @@ def main() -> int:
         if text.count(f"<!-- {marker} -->") != 1:
             fail(f"README must contain marker {marker!r} exactly once")
 
-    refs = set(re.findall(r'(?:src|href)=["\'](\./[^"\'#?]+)', text))
+    refs = set(re.findall(r'(?:src|srcset|href)=["\'](\./[^"\'#?]+)', text))
     refs.update("./" + path for path in re.findall(r'\]\((?:\./)?((?:assets|data)/[^)#?]+)', text))
     missing = [ref for ref in sorted(refs) if not (ROOT / ref[2:]).exists()]
     if missing:

@@ -1,25 +1,15 @@
 {
-  "updated": "2026-09-11",
+  "updated": "2026-12-27",
   "focus": [
     {
-      "project": "MaplesAdventure",
-      "status": "ACTIVE BUILD",
-      "detail": "eight-direction dodge · weapon animation · bosses · world exploration"
+      "project": "Create: Souls Mechanisms",
+      "status": "PUBLIC",
+      "detail": "拉下机关，教堂大门缓缓开启。踩下踏板，乘升降机直达塔顶。"
     },
     {
-      "project": "RPG Menu Framework",
-      "status": "ITERATING",
-      "detail": "equipment UX · mod integrations · keyboard and controller navigation"
-    },
-    {
-      "project": "Maples;World",
-      "status": "LIVE WORLD",
-      "detail": "server systems · progression · economy · adventure infrastructure"
-    },
-    {
-      "project": "MaplesCore",
-      "status": "CORE SYSTEMS",
-      "detail": "server authority · persistence · administration · cross-server data"
+      "project": "Create: Blueprint Printer",
+      "status": "PUBLIC",
+      "detail": "投影蓝图，调整位置和朝向。备好建材，和队友一起打印整栋房子。"
     }
   ]
 }

@@ -1,12 +1,17 @@
-# Axira-A GitHub Profile — V4 maintenance guide
+# Axira-A GitHub Profile — V5 maintenance guide
 
 This repository is the source of the public GitHub profile for `Axira-A`.
 
 ## Architecture
 
-The profile has three layers:
+The pink PC-98 profile uses the self-contained SVGs in `assets/pc98/`. The wide and narrow
+illustrations contain outlined display type. Keep their alt text and the plain-text section
+in README.md synchronized when changing the introduction or project copy. The project cards
+link to GitHub and the two download buttons link to the official CurseForge pages.
 
-1. **Static vector UI** — `scripts/build_visuals.py` generates the hero, footer, divider, and local icons.
+The existing automation continues to maintain its three layers:
+
+1. **Static vector UI** — `scripts/build_visuals.py` maintains the earlier hero, footer, divider and icons for compatibility. It leaves the new PC-98 files untouched.
 2. **Manual project state** — `profile-status.json` is the single source of truth for the `CURRENTLY FORGING` panel.
 3. **Live public GitHub data** — `scripts/update_profile.py` queries GitHub's public API, generates the dashboard/activity SVGs, and updates the marker-delimited public repository table in `README.md`.
 
@@ -30,7 +35,7 @@ Update the top-level `updated` date when the roadmap changes.
 
 ### Change projects, featured repositories, or toolchain
 
-Edit `profile-config.json`.
+Keep the two lists in `profile-config.json` in the same order. Update the project links and illustrations in `README.md` as well.
 
 - `projects` controls the portfolio/project definition.
 - `featured_repositories` controls the live table order.
@@ -84,7 +89,7 @@ If organization/account policy overrides workflow permissions, enable read/write
 
 ## Cache busting
 
-The README references core SVGs with `?v=4`. When a future visual redesign changes static assets substantially, increment this version consistently (for example `?v=5`) to reduce stale GitHub image caching.
+Use fresh asset names for substantial redesigns. Preview both layouts at the 760px media breakpoint.
 
 ## Design constraints
 
@@ -93,7 +98,7 @@ Keep these rules unless there is a deliberate redesign:
 - Core UI remains SVG/vector.
 - No JavaScript in SVG.
 - No `foreignObject`.
-- Animation uses native SVG/SMIL only and must degrade gracefully to a readable still image.
+- Use self-contained SVG animation with a readable static frame and respect reduced motion.
 - No invented project completion percentages.
 - Dynamic public data must come from GitHub itself.
 - Maintenance/debug explanations belong here, not in the public profile README.

@@ -297,21 +297,16 @@ def repo_details(username: str, names: list[str], all_repos: list[dict]) -> list
 def render_repo_table(username: str, repos: list[dict]) -> str:
     lines = [
         "<!-- AUTO:REPOSITORIES:START -->",
-        "| Repository | Stack | Channel | Branch | Last push |",
-        "|---|---|---|---|---|",
+        "| 仓库 | 默认分支 | 最近推送（UTC） |",
+        "| --- | --- | --- |",
     ]
     for repo in repos:
         name = repo["name"]
+        title = name.replace("Create-", "Create: ", 1).replace("-", " ")
         link = f"https://github.com/{username}/{name}"
-        release = repo.get("release") or "development"
-        channel = f"`{release}`" if release != "development" else "development"
-        lines.append(
-            f"| **[{name}]({link})**<br><sub>{repo.get('description') or 'Public repository'}</sub> "
-            f"| `{repo.get('language') or '—'}` · ★ {repo.get('stars', 0)} "
-            f"| {channel} "
-            f"| `{repo.get('branch') or '—'}` "
-            f"| {repo.get('pushed') or '—'} |"
-        )
+        branch = repo.get("branch") or "—"
+        pushed = repo.get("pushed") or "—"
+        lines.append(f"| [{title}]({link}) | `{branch}` | {pushed} |")
     lines.append("<!-- AUTO:REPOSITORIES:END -->")
     return "\n".join(lines)
 
@@ -322,7 +317,7 @@ def rewrite_repo_table(repos: list[dict], username: str) -> None:
     pattern = re.compile(r"<!-- AUTO:REPOSITORIES:START -->.*?<!-- AUTO:REPOSITORIES:END -->", re.S)
     if not pattern.search(text):
         raise RuntimeError("README repository markers are missing")
-    new_text = pattern.sub(replacement, text, count=1)
+    new_text = pattern.sub(lambda _: replacement, text, count=1)
     if new_text != text:
         README_FILE.write_text(new_text, encoding="utf-8")
 
@@ -336,9 +331,11 @@ def write_cache(repos: list[dict]) -> None:
     CACHE_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def load_cached_featured() -> list[dict]:
+def load_cached_featured(names: list[str]) -> list[dict]:
     try:
-        return list(load_json(CACHE_FILE).get("repositories") or [])
+        cached = {item["name"]: item for item in load_json(CACHE_FILE).get("repositories") or []}
+        # A cache from an earlier selection must not bring old projects back.
+        return [cached[name] for name in names] if all(name in cached for name in names) else []
     except Exception:
         return []
 
@@ -356,7 +353,7 @@ def main() -> int:
         all_repos = request_json(repos_url)
     except Exception as exc:
         print(f"GitHub repository API unavailable; preserving live cards: {exc}", file=sys.stderr)
-        cached = load_cached_featured()
+        cached = load_cached_featured(featured_names)
         if cached:
             rewrite_repo_table(cached, username)
         return 0
@@ -374,7 +371,7 @@ def main() -> int:
         featured = repo_details(username, featured_names, all_repos)
     except Exception as exc:
         print(f"Featured repository detail lookup partly failed: {exc}", file=sys.stderr)
-        featured = load_cached_featured()
+        featured = load_cached_featured(featured_names)
     if featured:
         write_cache(featured)
         rewrite_repo_table(featured, username)

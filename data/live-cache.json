@@ -1,43 +1,23 @@
 {
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "repositories": [
     {
-      "name": "RPG-Menu-Framework",
-      "description": "A minecraft mod for modpack developers",
+      "name": "Create-Souls-Mechanisms",
+      "description": "Public repository",
       "language": "Java",
       "stars": 0,
-      "branch": "dev",
-      "pushed": "2026-09-04",
-      "license": "MIT",
-      "release": "development"
-    },
-    {
-      "name": "Skydome-GM-Manager",
-      "description": "自用游戏系统",
-      "language": "TypeScript",
-      "stars": 1,
-      "branch": "main",
-      "pushed": "2025-12-17",
+      "branch": "0.1.5-beta1",
+      "pushed": "2026-12-27",
       "license": "—",
       "release": "development"
     },
     {
-      "name": "Vitalink-Wiki",
-      "description": "由Rutsunine主创的OC知识库网站",
-      "language": "TypeScript",
-      "stars": 0,
-      "branch": "main",
-      "pushed": "2025-12-15",
-      "license": "—",
-      "release": "development"
-    },
-    {
-      "name": "originspore",
+      "name": "Create-Blueprint-Printer",
       "description": "Public repository",
-      "language": "—",
+      "language": "Java",
       "stars": 0,
-      "branch": "—",
-      "pushed": "—",
+      "branch": "1.1.0",
+      "pushed": "2026-12-27",
       "license": "—",
       "release": "development"
     }
